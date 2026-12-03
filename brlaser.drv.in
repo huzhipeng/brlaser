@@ -38,8 +38,15 @@ Filter application/vnd.cups-raster 33 rastertobrlaser
 // The 300dpi mode is reportedly not supported on all printers, so
 // it's listed in individual printer blocks where we believe it works.
 // Resolution k 1 0 0 0 "300dpi/300 DPI"
-*Resolution k 1 0 0 0 "600dpi/600 DPI"
-Resolution k 1 0 0 0 "1200dpi/1200HQ"
+// *Resolution k 1 0 0 0 "600dpi/600 DPI"
+// Resolution k 1 0 0 0 "1200dpi/1200 DPI"
+
+Option Resolution PickOne AnySetup 10
+  // Choice "300dpi/300 DPI" "<</HWResolution[300 300]/cupsColorSpace 3/cupsBitsPerColor 1/cupsRowCount 0/cupsRowFeed 0/cupsRowStep 0>>setpagedevice"
+  *Choice "600dpi/600 DPI" "<</HWResolution[600 600]/cupsColorSpace 3/cupsBitsPerColor 1/cupsRowCount 0/cupsRowFeed 0/cupsRowStep 0>>setpagedevice"
+  // Choice "1200dpi/1200 DPI" "<</HWResolution[1200 1200]/cupsColorSpace 3/cupsBitsPerColor 1/cupsRowCount 0/cupsRowFeed 0/cupsRowStep 0>>setpagedevice"
+  Choice "1200x600dpi/HQ1200 (1200x600dpi)" "<</HWResolution[1200 1200]/cupsColorSpace 3/cupsBitsPerColor 1/cupsRowCount 0/cupsRowFeed 0/cupsRowStep 0/cupsInteger12 2>>setpagedevice"
+  // Choice "2400x600dpi/HQ1200 (2400x600dpi)" "<</HWResolution[1200 1200]/cupsColorSpace 3/cupsBitsPerColor 1/cupsRowCount 0/cupsRowFeed 0/cupsRowStep 0/cupsInteger12 1>>setpagedevice"
 
 // Supported page sizes.
 HWMargins 8 8 8 16
@@ -78,11 +85,31 @@ Option "brlaserEconomode/Toner save mode" Boolean AnySetup 10
   *Choice False/Off "<</cupsInteger10 0>>setpagedevice"
   Choice True/On "<</cupsInteger10 1>>setpagedevice"
 
+Option "brlaserDensityAdjust/Toner Density" PickOne AnySetup 10
+  Choice "94/-6 (lighter)" "<</cupsInteger11 94>>setpagedevice"
+  Choice "95/-5 (lighter)" "<</cupsInteger11 95>>setpagedevice"
+  Choice "96/-4 (lighter)" "<</cupsInteger11 96>>setpagedevice"
+  Choice "97/-3 (lighter)" "<</cupsInteger11 97>>setpagedevice"
+  Choice "98/-2 (lighter)" "<</cupsInteger11 98>>setpagedevice"
+  Choice "99/-1 (lighter)" "<</cupsInteger11 99>>setpagedevice"
+  *Choice "100/0 (default)" "<</cupsInteger11 100>>setpagedevice"
+  Choice "101/+1 (darker)" "<</cupsInteger11 101>>setpagedevice"
+  Choice "102/+2 (darker)" "<</cupsInteger11 102>>setpagedevice"
+  Choice "103/+3 (darker)" "<</cupsInteger11 103>>setpagedevice"
+  Choice "104/+4 (darker)" "<</cupsInteger11 104>>setpagedevice"
+  Choice "105/+5 (darker)" "<</cupsInteger11 105>>setpagedevice"
+  Choice "106/+6 (darker)" "<</cupsInteger11 106>>setpagedevice"
+
 {
   ModelName "Test Driver"
   Attribute "NickName" "" "Brother A @CMAKE_PROJECT_NAME@ Test Driver, v@BRLASER_VERSION@; compatible with monochrome laser printers"
   Attribute "1284DeviceID" "" "MFG:Brother;MDL:brlaser Test Driver;CLS:PRINTER;"
-  Resolution k 1 0 0 0 "300dpi/300 DPI"
+
+  Option Resolution PickOne AnySetup 10
+    Choice "300dpi/300 DPI" "<</HWResolution[300 300]/cupsColorSpace 3/cupsBitsPerColor 1/cupsRowCount 0/cupsRowFeed 0/cupsRowStep 0>>setpagedevice"
+    Choice "1200dpi/1200 DPI" "<</HWResolution[1200 1200]/cupsColorSpace 3/cupsBitsPerColor 1/cupsRowCount 0/cupsRowFeed 0/cupsRowStep 0>>setpagedevice"
+    Choice "2400x600dpi/HQ1200 (2400x600dpi)" "<</HWResolution[1200 1200]/cupsColorSpace 3/cupsBitsPerColor 1/cupsRowCount 0/cupsRowFeed 0/cupsRowStep 0/cupsInteger12 1>>setpagedevice"
+
   PCFileName "br0000.ppd"
 }
 
@@ -90,7 +117,12 @@ Option "brlaserEconomode/Toner save mode" Boolean AnySetup 10
   ModelName "Test Driver Duplex"
   Attribute "NickName" "" "Brother A @CMAKE_PROJECT_NAME@ Test Driver Duplex, v@BRLASER_VERSION@; compatible with duplex monochrome laser printers"
   Attribute "1284DeviceID" "" "MFG:Brother;MDL:brlaser Test Driver Duplex;CLS:PRINTER;"
-  Resolution k 1 0 0 0 "300dpi/300 DPI"
+
+  Option Resolution PickOne AnySetup 10
+    Choice "300dpi/300 DPI" "<</HWResolution[300 300]/cupsColorSpace 3/cupsBitsPerColor 1/cupsRowCount 0/cupsRowFeed 0/cupsRowStep 0>>setpagedevice"
+    Choice "1200dpi/1200 DPI" "<</HWResolution[1200 1200]/cupsColorSpace 3/cupsBitsPerColor 1/cupsRowCount 0/cupsRowFeed 0/cupsRowStep 0>>setpagedevice"
+    Choice "2400x600dpi/HQ1200 (2400x600dpi)" "<</HWResolution[1200 1200]/cupsColorSpace 3/cupsBitsPerColor 1/cupsRowCount 0/cupsRowFeed 0/cupsRowStep 0/cupsInteger12 1>>setpagedevice"
+
   Duplex rotated
   PCFileName "br0000d.ppd"
 }
@@ -252,6 +284,14 @@ Option "brlaserEconomode/Toner save mode" Boolean AnySetup 10
 }
 
 {
+  ModelName "DCP-L2530DW series"
+  Attribute "NickName" "" "Brother DCP-L2530DW series, $USING"
+  Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,HBP,URF;MDL:DCP-L2530DW series;CLS:PRINTER;CID:Brother Laser Type1;URF:W8,CP1,IS4-1,MT1-3-4-5-8,OB10,PQ3-4-5,RS300-600-1200,V1.4,DM1;"
+  Duplex rotated
+  PCFileName "brl2530d.ppd"
+}
+
+{
   ModelName "DCP-L2537DW"
   Attribute "NickName" "" "Brother DCP-L2537DW, $USING"
   Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,HBP,URF;MDL:DCP-L2537DW;CLS:PRINTER;CID:Brother Laser Type1;URF:W8,CP1,IS4-1,MT1-3-4-5-8,OB10,PQ3-4-5,RS300-600-1200,V1.4,DM1;"
@@ -311,6 +351,20 @@ Option "brlaserEconomode/Toner save mode" Boolean AnySetup 10
   Attribute "NickName" "" "Brother HL-1200 series, $USING"
   Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,HBP;MDL:HL-1200 series;CLS:PRINTER;CID:Brother Laser Type3;"
   PCFileName "br1200.ppd"
+}
+
+{
+  ModelName "HL-1210W series"
+  Attribute "NickName" "" "Brother HL-1210W series, $USING"
+  Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,HBP;MDL:HL-1210W series;CLS:PRINTER;CID:Brother Laser Type1;"
+  PCFileName "br1210.ppd"
+}
+
+{
+  ModelName "HL-1430 series"
+  Attribute "NickName" "" "Brother HL-1430 series, $USING"
+  Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL;MDL:HL-1430 series;CLS:PRINTER;"
+  PCFileName "br1430.ppd"
 }
 
 {
@@ -432,11 +486,20 @@ Option "brlaserEconomode/Toner save mode" Boolean AnySetup 10
 }
 
 {
-  ModelName "HL-5450DN series"
-  Attribute "NickName" "" "Brother HL-5450DN series, $USING"
-  Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,PCL,PCLXL,URF;MDL:HL-5450DN series;CLS:PRINTER;CID:Brother Laser Type2;URF:W8,CP1,IS11-19-4,MT1-3-4-5-8-11,OB10,PQ4,RS300-600-1200,DM1;"
+  ModelName "HL-5250DN series"
+  Attribute "NickName" "" "Brother HL-5250DN series, $USING"
+  Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,PCL,PCLXL,POSTSCRIPT;MDL:HL-5250DN series;CLS:PRINTER;"
+  Resolution k 1 0 0 0 "300dpi/300 DPI"
   Duplex rotated
-  PCFileName "br5450d.ppd"
+  PCFileName "br5250d.ppd"
+}
+
+{
+  ModelName "HL-5350DN series"
+  Attribute "NickName" "" "Brother HL-5350DN series, $USING"
+  Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,PCL,PCLXL;MDL:HL-5350DN series;CLS:PRINTER;"
+  Duplex rotated
+  PCFileName "br5350d.ppd"
 }
 
 {
@@ -446,6 +509,22 @@ Option "brlaserEconomode/Toner save mode" Boolean AnySetup 10
   Resolution k 1 0 0 0 "300dpi/300 DPI"
   Duplex rotated
   PCFileName "br5370d.ppd"
+}
+
+{
+  ModelName "HL-5450DN series"
+  Attribute "NickName" "" "Brother HL-5450DN series, $USING"
+  Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,PCL,PCLXL,URF;MDL:HL-5450DN series;CLS:PRINTER;CID:Brother Laser Type2;URF:W8,CP1,IS11-19-4,MT1-3-4-5-8-11,OB10,PQ4,RS300-600-1200,DM1;"
+  Duplex rotated
+  PCFileName "br5450d.ppd"
+}
+
+{
+  ModelName "HL-L1232W"
+  Attribute "NickName" "" "Brother HL-L1232W, $USING"
+  Attribute "1284DeviceID" "" "MMFG:Brother;CMD:PJL,HBP,URF;MDL:HL-L1232W;CLS:PRINTER;CID:Brother Laser Type1;URF:W8,CP1,IS1,MT1-3-4-5-8,OB10,PQ3-4-5,RS300-600-1200,V1.5;"
+  Duplex rotated
+  PCFileName "brl1232.ppd"
 }
 
 {
@@ -477,6 +556,15 @@ Option "brlaserEconomode/Toner save mode" Boolean AnySetup 10
   Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,HBP;MDL:HL-L2320D series;CLS:PRINTER;CID:Brother Laser Type1;"
   Duplex rotated
   PCFileName "brl2320d.ppd"
+}
+
+{
+  ModelName "HL-L2325DW"
+  Attribute "NickName" "" "Brother HL-L2325DW, $USING"
+  Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,HBP,URF;MDL:HL-L2325DW;CLS:PRINTER;CID:Brother Laser Type1;URF:W8,CP1,IS4-1,MT1-3-4-5-8,OB10,PQ3-4-5,RS300-600-1200,V1.4,DM1;"
+  Resolution k 1 0 0 0 "300dpi/300 DPI"
+  Duplex rotated
+  PCFileName "brl2325d.ppd"
 }
 
 {
@@ -544,11 +632,27 @@ Option "brlaserEconomode/Toner save mode" Boolean AnySetup 10
 }
 
 {
+  ModelName "HL-L2400D"
+  Attribute "NickName" "" "Brother HL-L2400D, $USING"
+  Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,HBP;MDL:HL-L2400D;CLS:PRINTER;CID:Brother Laser Type1;"
+  Duplex rotated
+  PCFileName "brl2400d.ppd"
+}
+
+{
   ModelName "HL-L2400DW"
   Attribute "NickName" "" "Brother HL-L2400DW, $USING"
   Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,HBP,URF;MDL:HL-L2400DW;CLS:PRINTER;CID:Brother Laser Type1;URF:W8,CP1,IS4-1,MT1-3-4-5-8,OB10,PQ3-4-5,RS300-600-1200,V1.5,DM1;"
   Duplex rotated
-  PCFileName "brl2400d.ppd"
+  PCFileName "brl2400w.ppd"
+}
+
+{
+  ModelName "HL-L2400DWE"
+  Attribute "NickName" "" "Brother HL-L2400DWE, $USING"
+  Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,HBP,URF;MDL:HL-L2400DWE;CLS:PRINTER;CID:Brother Laser Type1;URF:W8,CP1,IS4-1,MT1-3-4-5-8,OB10,PQ3-4-5,RS300-600-1200,V1.5,DM1;"
+  Duplex rotated
+  PCFileName "brl2400e.ppd"
 }
 
 {
@@ -565,6 +669,32 @@ Option "brlaserEconomode/Toner save mode" Boolean AnySetup 10
   Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,HBP,URF;MDL:HL-L2405W;CLS:PRINTER;CID:Brother Laser Type1;URF:W8,CP1,IS4-1,MT1-3-4-5-8,OB10,PQ3-4-5,RS300-600-1200,V1.5;"
   Resolution k 1 0 0 0 "300dpi/300 DPI"
   PCFileName "brl2405.ppd"
+}
+
+{
+  ModelName "HL-L2440DW"
+  Attribute "NickName" "" "Brother HL-L2440DW, $USING"
+  Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,HBP,URF;MDL:HL-L2440DW;CLS:PRINTER;CID:Brother Laser Type1;URF:W8,CP1,IS4-1,MT1-3-4-5-8,OB10,PQ3-4-5,RS300-600-1200,V1.5,DM1;"
+  Duplex rotated
+  Resolution k 1 0 0 0 "300dpi/300 DPI"
+  PCFileName "brl2440d.ppd"
+}
+
+{
+  ModelName "HL-L2460DW"
+  Attribute "NickName" "" "Brother HL-L2460DW, $USING"
+  Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,PCL,PCLXL,URF;MDL:HL-L2460DW;CLS:PRINTER;CID:Brother Laser Type1;URF:W8,CP1,IS4-1,MT1-3-4-5-8,OB10,PQ3-4-5,RS300-600-1200,V1.5,DM1;"
+  Duplex rotated
+  PCFileName "brl2460d.ppd"
+}
+
+{
+  ModelName "HL-L2480DW"
+  Attribute "NickName" "" "Brother HL-L2480DW, $USING"
+  Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,PCL,PCLXL,URF;MDL:HL-L2480DW;CLS:PRINTER;CID:Brother Laser Type1;URF:W8,CP1,IS4-1,MT1-3-4-5-8,OB10,PQ3-4-5,RS300-600-1200,V1.5,DM1;"
+  Resolution k 1 0 0 0 "300dpi/300 DPI"
+  Duplex rotated
+  PCFileName "brl2480d.ppd"
 }
 
 {
@@ -675,6 +805,7 @@ Option "brlaserEconomode/Toner save mode" Boolean AnySetup 10
   ModelName "MFC-8860DN"
   Attribute "NickName" "" "Brother MFC-8860DN, $USING"
   Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,PCL,PCLXL,POSTSCRIPT;MDL:MFC-8860DN;CLS:PRINTER;"
+  Resolution k 1 0 0 0 "300dpi/300 DPI"
   Duplex rotated
   PCFileName "br8860d.ppd"
 }
@@ -684,6 +815,14 @@ Option "brlaserEconomode/Toner save mode" Boolean AnySetup 10
   Attribute "NickName" "" "Brother MFC-9160, $USING"
   Attribute "1284DeviceID" "" "MFG:Brother;CMD:HBP,PCL;MDL:MFC-9160;CLS:PRINTER;"
   PCFileName "br9160.ppd"
+}
+
+{
+  ModelName "MFC-L2685DW"
+  Attribute "NickName" "" "Brother MFC-L2685DW, $USING"
+  Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,HBP,URF;MDL:MFC-L2685DW;CLS:PRINTER;CID:Brother Laser Type1;URF:W8,CP1,IS4-1,MT1-3-4-5-8,OB10,PQ4,RS200-300-600,V1.3,DM1;"
+  Duplex rotated
+  PCFileName "brl2685d.ppd"
 }
 
 {
@@ -711,6 +850,14 @@ Option "brlaserEconomode/Toner save mode" Boolean AnySetup 10
 }
 
 {
+  ModelName "MFC-L2740DW series"
+  Attribute "NickName" "" "Brother MFC-L2740DW series, $USING"
+  Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,PCL,PCLXL,URF;MDL:MFC-L2740DW series;CLS:PRINTER;CID:Brother Laser Type1;URF:W8,CP1,IS4-1,MT1-3-4-5-8,OB10,PQ4,RS200-300-600,V1.3,DM1;"
+  Duplex rotated
+  PCFileName "brl2740d.ppd"
+}
+
+{
   ModelName "MFC-L2710DN series"
   Attribute "NickName" "" "Brother MFC-L2710DN series, $USING"
   Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,HBP,URF;MDL:MFC-L2710DN series;CLS:PRINTER;CID:Brother Laser Type1;URF:W8,CP1,IS4-1,MT1-3-4-5-8,OB10,PQ3-4-5,RS300-600-1200,V1.4,DM1;"
@@ -732,6 +879,23 @@ Option "brlaserEconomode/Toner save mode" Boolean AnySetup 10
   Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,PCL,PCLXL,URF;MDL:MFC-L2750DW series;CLS:PRINTER;CID:Brother Laser Type1;URF:W8,CP1,IS4-1,MT1-3-4-5-8,OB10,PQ3-4-5,RS300-600-1200,V1.4,DM1;"
   Duplex rotated
   PCFileName "brl2750d.ppd"
+}
+
+{
+  ModelName "MFC-L2800DW"
+  Attribute "NickName" "" "Brother MFC-L2800DW, $USING"
+  Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,HBP,URF;MDL:MFC-L2800DW;CLS:PRINTER;CID:Brother Laser Type1;URF:W8,CP1,IS4-1,MT1-3-4-5-8,OB10,PQ3-4-5,RS300-600-1200,V1.5,DM1;"
+  Resolution k 1 0 0 0 "300dpi/300 DPI"
+  Duplex rotated
+  PCFileName "brl2800d.ppd"
+}
+
+{
+  ModelName "MFC-L5800DW series"
+  Attribute "NickName" "" "Brother MFC-L5800DW series, $USING"
+  Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,PCL,PCLXL,URF;MDL:MFC-L5800DW series;CLS:PRINTER;CID:Brother Laser Type1;URF:W8,CP1,IS19-1,MT1-3-4-5-8,OB10,PQ4,RS300-600-1200,V1.4,DM1;"
+  Duplex rotated
+  PCFileName "brl5800d.ppd"
 }
 
 {
